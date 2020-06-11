@@ -31,10 +31,35 @@ While dehydrated-bigip-ansible makes use of the dehydrated ${BASEDIR} environmen
 ```
 TEMPDIR=`mktemp -d`
 cd ${TEMPDIR}
-curl -s -o dehydrated-bigip-ansible-master.zip https://codeload.github.com/EquateTechnologies/dehydrated-bigip-ansible/zip/master
+curl -o dehydrated-bigip-ansible-master.zip https://codeload.github.com/EquateTechnologies/dehydrated-bigip-ansible/zip/master
 unzip dehydrated-bigip-ansible-master.zip
 cp -Rv dehydrated-bigip-ansible-master/etc/dehydrated/ansible /etc/dehydrated/ansible
 cp -Rv dehydrated-bigip-ansible-master/etc/dehydrated/lib.d /etc/dehydrated/lib.d
 chmod 0600 /etc/dehydrated/ansible/bigip-inventory.ini
 chmod 0755 /etc/dehydrated/ansible/hooks/*.sh
+cd
+rm -rf ${TEMPDIR}
+```
+
+The above will currently install the following files,
+
+```
+/etc/dehydrated/ansible
+/etc/dehydrated/ansible/bigip-inventory.ini
+/etc/dehydrated/ansible/hooks
+/etc/dehydrated/ansible/hooks/bigip-management-dns-01.sh
+/etc/dehydrated/ansible/hooks/bigip-management-redeploy.sh
+/etc/dehydrated/ansible/hooks/bigip-traffic-dns-01.sh
+/etc/dehydrated/ansible/hooks/bigip-traffic-http-01.sh
+/etc/dehydrated/ansible/hooks/bigip-traffic-redeploy.sh
+/etc/dehydrated/ansible/playbooks
+/etc/dehydrated/ansible/playbooks/bigip-clean_challenge.yml
+/etc/dehydrated/ansible/playbooks/bigip-configure-acme-http-01.yml
+/etc/dehydrated/ansible/playbooks/bigip-configure-lets-encrypt-ocsp-stapling.yml
+/etc/dehydrated/ansible/playbooks/bigip-deploy_cert-management.yml
+/etc/dehydrated/ansible/playbooks/bigip-deploy_cert-traffic.yml
+/etc/dehydrated/ansible/playbooks/bigip-deploy_challenge.yml
+/etc/dehydrated/lib.d/
+/etc/dehydrated/lib.d/lexicon.sh
+/etc/dehydrated/lib.d/nsupdate.sh
 ```
