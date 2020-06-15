@@ -2,6 +2,14 @@
 
 ### Requirements
 
+#### F5 BIG-IP
+
+You'll need to be running a recent v13.x or later release. We've currently tested up to v15.1.0.2.
+
+The only caveat regarding licensing is that shell based access *MUST* be permitted to the F5. Certain licenses which disable shell capabilities (so called "appliance mode") mean that even configuration changes made via the iControl REST API may not work.
+
+A user account with iControl API access and advanced shell (bash) access is required. This can be the default 'admin' user or a custom user account.
+
 #### Ansible
 
 You should install based on the official instructions [available here](https://docs.ansible.com/ansible/latest/installation_guide/intro_installation.html)
